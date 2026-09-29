@@ -7,8 +7,8 @@ conventions.
 
 ## Rules
 
-| Rule-Id | Rule Type | Scope | Constraint | Rationale | Enforcement | Check-Id | Status |
-|---------|-----------|-------|------------|-----------|-------------|----------|--------|
+| Rule Type | Scope | Constraint | Rationale | Status |
+|-----------|-------|------------|-----------|--------|
 
 ## Notes
 

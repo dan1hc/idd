@@ -6,38 +6,6 @@ Authoritative inputs: this file and the Markdown files under `.github/idd/`.
 
 ---
 
-## Activation
-
-IDD is a contributor tool, never a repository requirement. It binds
-only contributors who opted in: consent is recorded locally in
-`.idd-state/integrations.json` by
-`.github/idd/bin/idd-activate.sh`, per integration, behind explicit
-confirmation. A committed IDD configuration — this file included —
-is never consent for every contributor.
-
-If this contract is in your context but the current clone has no
-local activation record, treat it as **inert reference**: IDD may
-never block, gate, or delay edits, commits, completion, or CI on
-any IDD requirement; never auto-run an IDD workflow; offer IDD
-commands and guidance only when the user asks. Each integration (instruction
-injection and hooks, per tool) is enabled and disabled independently
-by the contributor, and hooks, when enabled, enforce deterministic
-mechanical checks only — no hook ever starts a judgment review or
-requires a review receipt.
-
-Activation itself happens in-session: the contributor invokes
-`/idd-activate` (or asks directly), you confirm each integration
-with them in-chat, and you run
-`bash .github/idd/bin/idd-activate.sh enable <integration> --yes`
-on their behalf — `--yes` records that the confirmation already
-happened in this conversation; it never substitutes for it. The
-contributor is never required to run a shell script themselves:
-`install.sh` is the only terminal step IDD asks of anyone, and every
-script under `.github/idd/bin/` is an implementation detail the
-agent invokes.
-
----
-
 ## §0 Artifact Set
 
 These are the authoritative IDD files:
@@ -50,32 +18,10 @@ These are the authoritative IDD files:
 - `.github/idd/wiki/*.md`
 - `.github/idd/features/_template.md`
 - `.github/idd/features/*.md`
-- `.github/idd/checks/*.yml`
-- `.github/idd/check-tests/*-test.yml`
-- `.github/idd/templates/*` (shape and hook templates — never inside
-  scanned or executed paths; hook templates are inert until a
-  contributor enables them)
-- `.github/idd/review-policy.yml`
-- `.github/idd/bin/idd-review.sh`
-- `.github/idd/bin/idd-activate.sh`
-- `.github/idd/operating-contract.md` (downstream installs: the
-  staged, inert copy of this contract that `idd-activate.sh` injects
-  on request)
-- `.github/prompts/idd-activate.prompt.md`
 - `.github/prompts/idd-discover.prompt.md`
 - `.github/prompts/idd-init.prompt.md`
 - `.github/prompts/idd-feature.prompt.md`
-- `.github/prompts/idd-judgment-review.prompt.md`
 - `.github/prompts/idd-lint.prompt.md`
-
-All of these are committed, reviewable code — none may be gitignored
-or left untracked (the installer and `/idd-lint` flag violations).
-Per-contributor files are the deliberate exception and are local by
-design: `.idd-state/` (consent record, review receipts) and the
-activation surfaces `idd-activate.sh` creates
-(`.claude/settings.local.json`, `.github/hooks/idd.json`, fenced
-instruction blocks) — these are never required to be committed and
-never treated as missing artifacts.
 
 If one of the top-level Markdown artifacts (`architecture.md`,
 `conventions.md`, `learned.md`) is missing, recreate it with the standard
@@ -126,12 +72,6 @@ conventions, fix the spec or wiki entry, do not weaken the foundation.
 
 If the files disagree, prefer the higher-trust source and record the mismatch in
 the file you update.
-
-Scoped instruction files (`.github/instructions/`, fenced sections in
-nested `CLAUDE.md` files, `.cursor/rules/`) are compiled views of
-`learned.md`, not sources. When a compiled view and `learned.md`
-disagree, `learned.md` is the editable source of truth; recompile the
-view rather than editing it.
 
 ---
 
@@ -197,24 +137,6 @@ When implementing a feature:
 If repository evidence conflicts with the feature spec, fix the feature spec or
 raise the mismatch to the user instead of quietly diverging.
 
-### In-Session Mechanical Checks
-
-Where the contributor has enabled hooks — Claude Code via
-`idd-activate.sh enable claude-hooks`
-(`.claude/settings.local.json`), GitHub Copilot (CLI, cloud coding
-agent, and VS Code agent mode) via `enable copilot-hooks`
-(`.github/hooks/idd.json`) — the committed checks in
-`.github/idd/checks/` run automatically on edit, and again when the
-session runs `git commit`. Hooks enforce deterministic checks only.
-When a mechanical check fails in-session, make a self-correction
-attempt — fix the violation, guided by the rule's constraint and
-rationale in the check's message — before the diff is proposed
-externally. Without enabled hooks, run the same checks yourself
-(`ast-grep scan --config sgconfig.yml` over the files you changed)
-before proposing a diff — that is guidance for producing a clean
-diff, not a gate: IDD blocks nothing for a contributor who has not
-opted in.
-
 ### Write-Back Protocol
 
 At the end of every task that changes source code, run the Write-Back
@@ -242,125 +164,12 @@ Rules:
 
 `learned.md` stores explicit user-approved rules.
 
-Rule schema (the `Rules` table columns):
+When you discover a repeated rule or note user frustration that is not yet captured:
 
-- `Rule-Id` — required, stable, unique, immutable, lowercase kebab-case
-  identifier (`phoenix-thin-callbacks`). Review receipts,
-  compiled instruction files, and lint findings name rules by
-  `Rule-Id` — never by row text or position. Renaming is a
-  deprecate-and-recreate operation.
-- `Rule Type` — short category label (imports, errors, naming, …).
-- `Scope` — one or more comma-separated glob patterns matching the
-  files the rule governs (`src/api/**`); `*` means repo-wide. Globs
-  only — no other scope vocabulary. Validate at creation and
-  migration time: a semantic label (`interfaces`, `callbacks`,
-  `models`, `config`) is not a glob and must be rejected or converted
-  to the real paths before the rule is recorded.
-- `Constraint` — the rule itself, stated imperatively.
-- `Rationale` — why the team chose this; cited whenever the rule is
-  enforced or re-explained.
-- `Enforcement` — `mechanical` (expressible as a deterministic check
-  with an acceptable false-positive rate) or `judgment` (requires
-  semantic understanding of the change; reviewable by an LLM pass,
-  never reducible to a deterministic check).
-- `Check-Id` — the deterministic check backing a `mechanical` rule.
-  Empty until such a check exists, and always empty for `judgment`
-  rules.
-- `Status` — lifecycle state, moving only forward:
-  `proposed → active → enforced → deprecated`.
-  - `proposed` — recorded with evidence, awaiting user approval.
-  - `active` — user-approved; agents must follow it.
-  - `enforced` — a `mechanical` rule whose deterministic check is
-    live. Retained for rationale and audit; it no longer depends on
-    generation-time prose salience.
-  - `deprecated` — no longer applies; kept for history.
-
-When you discover a repeated rule or note user frustration that is not
-yet captured:
-
-1. Propose the rule to the user with evidence, recorded as
-   `Status: proposed`.
-2. Only mark it `active` after the user approves, unless the user
-   directly asked you to save the rule.
-3. Record rules in the table format defined above.
-
-Discovered and imported rules never activate without reconciliation:
-any rule arriving from `/idd-discover`, from another repository, or
-from a shared rule set lands as `Status: proposed`, and activation
-requires (a) repository evidence that the paths, layers, and
-dependencies the rule names actually exist here, and (b) explicit
-user approval. A rule prescribing structures this repository does not
-contain is misconfiguration, not guidance.
-
-If a repository still carries an older table — five columns
-(`Rule Type | Scope | Constraint | Rationale | Status`) or seven
-(without `Rule-Id`) — migrate the header in place on first touch.
-Backfill `Enforcement: judgment` and an empty `Check-Id` where those
-columns are new, and generate a `Rule-Id` for every row
-deterministically: kebab-case the constraint's distinctive leading
-words; on collision, report the colliding rows to the user for manual
-resolution rather than inventing a suffix. Validate every migrated
-`Scope` as a glob and surface non-glob scopes as findings. Never drop
-rule content during migration.
-
-### Compiling a `mechanical` rule
-
-Compilation happens in the same session and same diff as approval —
-there is no separate step to remember:
-
-1. Prefer the repository's existing linter. If a stock linter rule
-   (ruff, eslint, …) expresses the constraint, widen the linter config
-   instead of writing a new check, and record
-   `Check-Id: linter:<rule-code>`.
-2. Otherwise write an ast-grep rule at
-   `.github/idd/checks/<check-id>.yml`, where the check-id is
-   `idd-<rule-slug>`. Follow the shape in
-   `.github/idd/templates/check.yml` (templates live outside the
-   scanned checks directory so nothing inert is ever counted or
-   executed). The rule's `message` must cite the Constraint and
-   Rationale so a failing check teaches, not just blocks. When the
-   rule's `Scope` is narrower than repo-wide (`*`), copy its globs
-   into the check's `files:` field so the check never fires outside
-   the rule's scope; omit `files:` for repo-wide rules.
-3. Compiling a check is itself Red/Green: write a fixture pair at
-   `.github/idd/check-tests/<check-id>-test.yml` (shape in
-   `.github/idd/templates/check-test.yml`) — `invalid` snippets the check must
-   flag, `valid` snippets it must not — and run
-   `ast-grep test -t .github/idd/check-tests --skip-snapshot-tests`
-   before approval. A check without a firing fixture is a dead check:
-   it looks like compliance. `linter:<rule-code>` entries need no
-   fixture — the stock linter owns its own pattern correctness.
-4. Never duplicate a stock linter rule as an ast-grep check. Partial
-   duplicate coverage produces false confidence, not compliance.
-5. Checks are committed deterministic code. Nothing invokes an LLM at
-   commit time; the session's hooks run only what is already reviewed
-   and committed.
-
-### Compiling `judgment` rules
-
-Also in the same session and diff as approval:
-
-1. Group `active` judgment rules by distinct `Scope` glob and compile
-   one file per scope into each native per-path injection surface the
-   repository's tools read:
-   - `.github/instructions/idd.<scope-slug>.instructions.md` with
-     `applyTo: "<glob>"` frontmatter (Copilot)
-   - a fenced `<!-- idd:begin -->` section in the `CLAUDE.md` nearest
-     the scope's directory root (Claude Code)
-   - `.cursor/rules/idd-<scope-slug>.mdc` with glob frontmatter
-     (Cursor)
-2. Every compiled file begins with the marker
-   `<!-- idd:compiled from .github/idd/learned.md — do not edit -->`
-   followed by the source `Rule-Id` values it was generated from.
-   Humans and agents edit `learned.md`, never compiled output.
-   Compilation state is reported as `current`, `stale`, or `missing`
-   — never `pass`: compiled files guide generation and are not
-   evidence that the judgment review ran (§9).
-3. Rules with status `enforced` or `deprecated` are omitted from
-   compiled instruction files: enforcement has replaced prose salience
-   for them, which is what keeps the injected rule set small.
-4. If a harness's native surface stops existing, drop it from
-   compilation; do not emulate it.
+1. Propose the rule to the user with evidence.
+2. Only add it to `learned.md` after the user approves, unless the user directly
+   asked you to save the rule.
+3. Record rules in the table format already present in `learned.md`.
 
 ---
 
@@ -424,28 +233,6 @@ you look for contradictions, omissions, stale anchors, and low-confidence claims
    is exhaustive.
 7. Work directly with repository files and artifact templates. Do not assume a
    hidden backstop exists.
-8. If the task changed source code and `active` `judgment` rules in
-   `learned.md` match the changed paths, **recommend** that the user
-   run `/idd-judgment-review`
-   (`.github/prompts/idd-judgment-review.prompt.md`) — and leave the
-   decision to them. The judgment review is manual-only and
-   advisory: it starts only from an explicit user request, no hook
-   or gate triggers it, and a missing, stale, or failing receipt
-   never blocks a commit, completion, or CI. When the user requests
-   it, the workflow dispatches tool-less, context-isolated
-   adversarial reviewers over the policy-selected plan — bounded by
-   `review-policy.yml` (`reviewerRuleCap`, `maxAutomaticRounds`) —
-   assembles their verdicts verbatim (never edit, drop, or downgrade
-   a reviewer's verdict), retains receipts for unchanged units, and
-   escalates findings that survive the delta round instead of
-   looping. If the user explicitly overrides a rule, record that in
-   the diff description. Judgment *compilation* (§7's instruction
-   files) is never evidence a review ran — compilation reports
-   `current`/`stale`/`missing`, review reports
-   `pass`/`fail`/`escalated`, and only the review may report `pass`.
-   Never claim a judgment review ran without a receipt for the exact
-   state you are proposing; `bash .github/idd/bin/idd-review.sh
-   verify` reports receipt status on request, advisorily.
 
 If a file is stale, fix it in the same task rather than leaving drift behind.
 
@@ -458,11 +245,6 @@ If a file is stale, fix it in the same task rather than leaving drift behind.
 - Do not execute untrusted project code by default.
 - Do not handle raw secrets or credentials.
 - Express confidence and uncertainty explicitly when the repository evidence is incomplete.
-- Do not run IDD slash commands (`/idd-activate`, `/idd-discover`,
-  `/idd-init`, `/idd-feature`, `/idd-judgment-review`, `/idd-lint`)
-  automatically. They are user-initiated only; their procedures live
-  under `.github/prompts/`.
-- Honor the Activation section: without a local activation record,
-  IDD never blocks or gates anything, and enforcement surfaces are
-  created, modified, or activated only through
-  `idd-activate.sh` with the contributor's explicit confirmation.
+- Do not run IDD slash commands (`/idd-discover`, `/idd-init`,
+  `/idd-feature`, `/idd-lint`) automatically. They are user-initiated
+  only; their procedures live under `.github/prompts/`.
