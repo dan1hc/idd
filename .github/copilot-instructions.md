@@ -32,7 +32,7 @@ Artifact shapes:
 - `architecture.md`: `Summary`, `Mode`, `Projects`, `Capabilities`, `Runtime Topology`, `Data Stores`, `Integrations`, `Open Questions`, `Evidence`
 - `conventions.md`: `Summary`, `Languages And Tooling`, `Formatting`, `Naming`, `Imports And Boundaries`, `Testing`, `Logging And Errors`, `Library Patterns`, `Component Locations`, `Anti-Patterns`, `Evidence`
 - `wiki/*.md`: `Summary`, `Mental Model`, `Anchors`, `Decisions` (optional), `Open Questions` (optional), `Evidence`
-- `learned.md`: `Summary`, `Rules`, `Notes`
+- `learned.md`: `Summary`, `Rules`, `Dependency Contracts` (optional), `Notes`
 
 ---
 
@@ -171,6 +171,32 @@ When you discover a repeated rule or note user frustration that is not yet captu
    asked you to save the rule.
 3. Record rules in the table format already present in `learned.md`.
 
+### Dependency Contracts
+
+Some rules exist only because a dependency behaves a certain way at a
+certain version — a framework quirk the code has to route around, not a
+choice the team made. Keep those out of the `Rules` table and record
+them under `## Dependency Contracts` instead:
+
+| Dependency | Pinned | Constraint | Upstream Reference | Retire When | Status |
+|------------|--------|------------|--------------------|-------------|--------|
+
+- `Pinned` is the exact version the repository depends on today, copied
+  from the manifest (`pyproject.toml`, `package.json`, …) — never
+  remembered.
+- `Upstream Reference` names the issue, changelog entry, or release that
+  fixes or changes the behavior, when one exists.
+- `Retire When` is a checkable condition (`ft3 >= 2.0.0`), so a version
+  bump retires the row mechanically rather than by memory.
+- Prefer an executable anchor for the constraint — a contract test in
+  the repository that asserts the dependency's behavior — and cite it
+  from the row. Prose describes the workaround; the test proves the
+  behavior still holds.
+
+Whenever a dependency's pin changes, review exactly this section: retire
+rows whose `Retire When` is met, re-run the cited contract tests, and
+raise any row whose behavior changed to the user before touching code.
+
 ---
 
 ## §8 Glossary Workflow
@@ -201,6 +227,9 @@ Rules:
 - Include public entrypoints, major classes, endpoints, and other stable
   anchors the next agent will need.
 - If a symbol moves or is renamed, update the anchor in the glossary.
+- When an anchor documents a *dependency's* behavior, point it at an
+  executable contract test rather than at prose (§7 Dependency
+  Contracts).
 
 Glossary anchors are how later maintenance work reconnects source code to the
 feature spec that justified it.

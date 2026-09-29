@@ -28,6 +28,13 @@ Responsibilities:
 - **`learned.md` drain.** Walk notes left by write-back and either
   resolve them now or convert them into open questions on the relevant
   wiki entry.
+- **Dependency contracts review.** Compare each `Dependency Contracts`
+  row's pin against the manifest, flag rows whose retire-when condition
+  is met, and confirm the cited contract tests still exist
+  (`wiki::dependency-contracts::mental-model`).
+- **Declared checks.** Offer to run the linters, formatters, and test
+  tooling `conventions.md` declares and fold failures into the report —
+  the repository's own checks, surfaced on demand, never gates.
 
 Behavior:
 

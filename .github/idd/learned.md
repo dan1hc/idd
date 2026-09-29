@@ -10,6 +10,11 @@ conventions.
 | Rule Type | Scope | Constraint | Rationale | Status |
 |-----------|-------|------------|-----------|--------|
 
+## Dependency Contracts
+
+| Dependency | Pinned | Constraint | Upstream Reference | Retire When | Status |
+|------------|--------|------------|--------------------|-------------|--------|
+
 ## Notes
 
 - No additional repo-specific learned rules have been approved yet.

@@ -39,6 +39,18 @@ For each, produce findings, not file mutations:
 6. **`learned.md` Notes drain.** Walk Notes left by write-back. For each,
    either resolve in place or convert it into an Open Question on the
    relevant wiki entry.
+7. **Dependency contracts review.** For each row of `learned.md`
+   `## Dependency Contracts` (`code::.github/copilot-instructions.md::§7`):
+   compare `Pinned` against the repository's actual manifest pin and
+   flag drift; flag rows whose `Retire When` condition the current pin
+   satisfies as retirement candidates; confirm the cited contract test
+   still exists (it is an anchor like any other). Propose, never
+   retire silently.
+8. **Declared checks.** If `conventions.md` `Languages And Tooling`
+   names linters, formatters, or test tooling with a runnable command,
+   offer to run them and report failures as findings alongside the
+   rest of this report. They are the repository's own checks surfaced
+   by the lint pass — never gates, never run without the user's go.
 
 ## Output
 
@@ -50,6 +62,8 @@ Write a single structured report into the chat with these sections:
 - Orphans
 - Stale claims
 - `learned.md` Notes status
+- Dependency contracts (pin drift, retirement candidates, missing tests)
+- Declared checks (only when run)
 
 ## Safety
 
