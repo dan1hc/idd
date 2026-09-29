@@ -1,3 +1,26 @@
+# [6.0.0](https://github.com/dan1hc/idd/compare/v5.0.0...v6.0.0) (2026-09-29)
+
+
+* feat!: return idd to the intent layer ([97df921](https://github.com/dan1hc/idd/commit/97df921b0d81176c9a100e05552f6061960c9da2))
+
+
+### Features
+
+* dependency contracts in learned.md with retire-when conditions ([4519a26](https://github.com/dan1hc/idd/commit/4519a2625a95d77ff2995d426a3858e5b74ec516))
+* inject the contract into CLAUDE.md and .cursorrules behind idd markers ([67f8fad](https://github.com/dan1hc/idd/commit/67f8fad091340dbd615be6a223539878b21d7ba3))
+
+
+### BREAKING CHANGES
+
+* repos on v2-v4 keep their compiled checks, hook files,
+idd-gate.sh, and 7/8-column learned.md tables; none are read by v5.
+Delete .github/idd/{bin,checks,check-tests,templates,review-policy.yml},
+.github/hooks/idd.json, .claude/settings.json hooks, and the
+judgment-review prompt, and collapse the Rules table back to
+Rule Type | Scope | Constraint | Rationale | Status.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+
 # [5.0.0](https://github.com/dan1hc/idd/compare/v4.0.0...v5.0.0) (2026-08-04)
 
 
