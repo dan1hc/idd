@@ -134,7 +134,7 @@ The installer:
 - creates `.github/idd/`
 - downloads `.github/copilot-instructions.md` and the feature template
 - scaffolds the top-level IDD artifacts if they do not exist yet
-- mirrors the same operating contract to `.cursorrules` and `CLAUDE.md` when possible
+- injects the operating contract into `.cursorrules` and `CLAUDE.md` between `<!-- idd:begin -->`/`<!-- idd:end -->` markers, preserving anything else you keep in those files (a pre-marker full copy is upgraded to a fenced block in place)
 
 | Tool | Reads from |
 |------|-----------|

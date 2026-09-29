@@ -17,6 +17,28 @@ download() {
 	curl -fsSL "$BASE_URL/$remote_path" > "$local_path"
 }
 
+# Additive injection: IDD never solely owns a shared file. Content is
+# fenced between idd:begin / idd:end markers; everything outside the
+# fence is preserved byte-for-byte, and re-running replaces only the
+# fenced block.
+inject_idd_block() {
+	local dest="$1"
+	local body="$2"
+	local begin="<!-- idd:begin -->"
+	local end="<!-- idd:end -->"
+	local content pre post
+	if [[ -f "$dest" ]] && grep -qF "$begin" "$dest"; then
+		content="$(cat "$dest")"
+		pre="${content%%"$begin"*}"
+		post="${content##*"$end"}"
+		printf '%s%s\n%s\n%s%s\n' "$pre" "$begin" "$body" "$end" "$post" > "$dest"
+	elif [[ -f "$dest" ]]; then
+		printf '\n%s\n%s\n%s\n' "$begin" "$body" "$end" >> "$dest"
+	else
+		printf '%s\n%s\n%s\n' "$begin" "$body" "$end" > "$dest"
+	fi
+}
+
 write_if_missing() {
 	local dest="$1"
 	local template_name="$2"
@@ -162,6 +184,11 @@ EOF
 |-----------|-------|------------|-----------|--------|
 |           |       |            |           | active |
 
+## Dependency Contracts
+
+| Dependency | Pinned | Constraint | Upstream Reference | Retire When | Status |
+|------------|--------|------------|--------------------|-------------|--------|
+
 ## Notes
 
 - Add or change rules only with explicit user approval unless the user directly asks to save the rule.
@@ -202,9 +229,16 @@ write_if_missing ".github/idd/architecture.md" "architecture"
 write_if_missing ".github/idd/conventions.md" "conventions"
 write_if_missing ".github/idd/learned.md" "learned"
 
-echo -e "  ${BLUE}→${NC} Copying instructions to AI tool locations..."
-cp ".github/copilot-instructions.md" ".cursorrules" 2>/dev/null || true
-cp ".github/copilot-instructions.md" "CLAUDE.md" 2>/dev/null || true
+echo -e "  ${BLUE}→${NC} Injecting contract into AI tool locations..."
+contract_body="$(cat ".github/copilot-instructions.md")"
+for tool_file in ".cursorrules" "CLAUDE.md"; do
+	# A pre-marker IDD install left a full copy of the contract; swap
+	# it for a fenced block. Any other existing content is kept.
+	if [[ -f "$tool_file" ]] && cmp -s "$tool_file" ".github/copilot-instructions.md"; then
+		rm "$tool_file"
+	fi
+	inject_idd_block "$tool_file" "$contract_body"
+done
 
 echo ""
 echo -e "${GREEN}✓${NC} IDD installed successfully!"
