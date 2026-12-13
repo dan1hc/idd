@@ -1,3 +1,17 @@
+# [7.0.0](https://github.com/dan1hc/idd/compare/v6.0.0...v7.0.0) (2026-12-13)
+
+* feat!: a premise, kinds of proof, tickets that close, a fault workflow, and budgets ([78dce32](https://github.com/dan1hc/idd/commit/78dce32678ea884e07469e267a85e185313d13d8))
+
+### BREAKING CHANGES
+
+* the contract no longer requires a feature spec, a
+  Verify command per criterion, or a glossary. Re-run the installer, then
+  give premise.md your own words and fill conventions.md Budgets and
+  Tickets (the contract asks). A spec marked complete is a closed ticket:
+  fold what lasts into the wiki and move it to features/closed/. Statuses
+  are now open and closed. The wiki entries red-green-tdd and
+  feature-file-derivation are now proof and tickets.
+
 # [6.0.0](https://github.com/dan1hc/idd/compare/v5.0.0...v6.0.0) (2026-09-29)
 
 
