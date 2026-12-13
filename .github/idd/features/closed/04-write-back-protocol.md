@@ -1,6 +1,6 @@
 # Feature: write-back-protocol
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 ## What
 

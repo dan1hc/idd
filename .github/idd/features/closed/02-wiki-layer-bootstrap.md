@@ -1,6 +1,6 @@
 # Feature: wiki-layer-bootstrap
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 ## What
 

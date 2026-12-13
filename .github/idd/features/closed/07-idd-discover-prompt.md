@@ -1,6 +1,6 @@
 # Feature: idd-discover-prompt
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 This file is the primary execution and maintenance contract for the
 `/idd-discover` prompt.

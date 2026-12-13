@@ -1,6 +1,6 @@
 # Feature: fenced-additive-install
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 This file is the primary execution and maintenance contract for making
 the installer additive on shared instruction files.

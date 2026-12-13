@@ -4,28 +4,29 @@
 
 IDD is a repository-scoped context system for Copilot Chat. This repository
 ships the installer, the chat operating contract, slash-command prompts,
-artifact templates, and feature specs that define how IDD should work.
+artifact templates, and the wiki that describes IDD itself.
 
 ## Mode
 
 - Mode: brownfield
 - Source: mixed
-- Last Updated: 2026-05-26
+- Last Updated: 2026-12-13
 
 ## Projects
 
 | Name | Path | Role | Notes |
 |------|------|------|-------|
-| idd | . | product repo | Installer, Copilot contract, artifacts, docs, and feature specs |
+| idd | . | product repo | Installer, Copilot contract, artifacts, docs, and IDD's own wiki |
 | docs-site | docs | static docs | Published quickstart and index pages |
 
 ## Capabilities
 
 - Bootstrap a repository with IDD Markdown artifacts.
 - Provide a chat operating contract for Copilot.
-- Provide slash-command prompts for discovery, bootstrap, feature-file
-	derivation, and lint/consolidation.
-- Define product evolution through feature specs.
+- Provide slash-command prompts for discovery, bootstrap, opening a
+	ticket, and lint/consolidation.
+- Hold a product's premise, concepts, rules, and budgets as Markdown,
+	with tickets where a team wants them.
 
 ## Runtime Topology
 
@@ -37,7 +38,7 @@ This repository is primarily static content plus a bootstrap installer.
 | docs | static site | GitHub Pages or equivalent static hosting | Quickstart and landing content |
 | .github/copilot-instructions.md | markdown contract | consumed by Copilot Chat | Primary operating contract |
 | .github/prompts/*.prompt.md | Copilot prompt files | consumed by Copilot Chat | User-invoked IDD slash commands |
-| .github/idd | repository content | consumed in the repo | Artifacts and feature specs |
+| .github/idd | repository content | consumed in the repo | Premise, wiki, rules, and tickets |
 
 ## Data Stores
 

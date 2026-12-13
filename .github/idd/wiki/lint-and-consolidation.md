@@ -2,56 +2,62 @@
 
 ## Summary
 
-`/idd-lint` is an explicit, user-invoked Copilot Chat command that sweeps
-the wiki and feature specs for drift, duplication, orphans, and broken
-anchors. It is *not* run on every prompt — it complements per-task
-write-back with an on-demand, repo-wide reconciliation pass.
+`/idd-lint` is an explicit, user-invoked command that sweeps the IDD
+artifacts for drift, duplication, broken anchors, and growth. It is not
+run on every prompt. It complements per-task write-back with a
+repo-wide pass, reports in chat, and changes files only with the user's
+approval. Nothing it finds gates anything.
 
 ## Mental Model
 
-Per-task **write-back** is local and best-effort. `/idd-lint` is global
-and thorough. Together they cover both ends of the drift problem.
+Per-task write-back is local and best-effort. `/idd-lint` is global, and
+it is where slow problems become visible: a premise no one checks
+against, tickets that never close, rules that outlive their reason, and
+growth no one decided.
 
-Responsibilities:
+What it checks:
 
-- **Anchor resolution.** Verify every `code::`, `feature::`, and `wiki::`
-  anchor still resolves.
-- **Inbound-edge view.** Materialize "who points at this" on demand, since
-  inbound edges are not stored.
-- **Duplicate / overlapping concepts.** Flag wiki entries that have
-  drifted into covering the same concept and propose a merge.
-- **Orphaned entries.** Surface wiki entries no feature spec references
-  and feature specs no wiki entry produced; ask whether to keep, merge,
-  or retire.
-- **Stale claims.** Flag wiki prose whose anchored code has moved or
-  changed shape since the entry was last touched.
-- **`learned.md` drain.** Walk notes left by write-back and either
-  resolve them now or convert them into open questions on the relevant
-  wiki entry.
-- **Dependency contracts review.** Compare each `Dependency Contracts`
-  row's pin against the manifest, flag rows whose retire-when condition
-  is met, and confirm the cited contract tests still exist
-  (`wiki::dependency-contracts::mental-model`).
-- **Declared checks.** Offer to run the linters, formatters, and test
-  tooling `conventions.md` declares and fold failures into the report —
-  the repository's own checks, surfaced on demand, never gates.
+- **Anchors and inbound edges** (1, 2). Every anchor, of all three
+  forms, resolves; "who points at this" is built on demand,
+  since inbound edges are not stored.
+- **Duplicates and orphans** (3, 4). Wiki entries covering one concept
+  are proposed for merging. A wiki entry is not an orphan for lacking a
+  ticket that cites it: most concepts outlive every ticket.
+- **Stale claims and Notes** (5, 6). Prose whose anchored code has moved,
+  and `learned.md` Notes left by write-back, resolved or turned into open
+  questions.
+- **Dependency contracts and declared checks** (7, 8). Pins against the
+  manifest, and the repository's own linters and tests, run on request.
+- **Premise** (9). It exists, is the owner's, and nothing below it
+  contradicts it.
+- **Tickets** (10). Open repo tickets whose work is done, and specs marked
+  `complete` under an earlier contract, are listed for closing.
+- **Rules review** (11). Workaround rules whose ending condition is met,
+  and rules that restate the premise, repeat another rule, or have
+  outlived their rationale, are proposed for retirement. Only the user retires a rule.
+- **Budgets** (12). Each limit in `conventions.md` `Budgets` against its
+  measure.
+- **Pressure** (13). Where fix commits pile up, the ratio of fixes to
+  features by area, and any mechanism fixed three or more times.
 
-Behavior:
-
-- Writes findings as a structured report into chat.
-- Mutates files only with user approval, consistent with the safety rules
-  in the operating contract.
-- Treats source code as authoritative; never edits code to make docs pass.
+It treats code as the record of what exists, never as the standard of
+what is right, and never edits code to make the artifacts pass.
 
 ## Anchors
 
-- `code::.github/prompts/idd-lint.prompt.md` — `/idd-lint` command procedure
-- `feature::06-idd-lint-command::ac-1` — prompt file exists and identifies the on-demand command
-- `feature::06-idd-lint-command::ac-3` — prompt checks drift, anchors, orphans, stale claims, and notes
-- `wiki::write-back-protocol::summary` — its per-task counterpart
-- `wiki::anchor-grammar::summary` — the rules it enforces
+- `code::.github/prompts/idd-lint.prompt.md` — `/idd-lint` procedure
 - `code::.github/copilot-instructions.md::§9` — Consistency Review Workflow
 - `code::.github/copilot-instructions.md::§10` — Safety Rules
+- `wiki::write-back-protocol::summary` — its per-task counterpart
+- `wiki::premise::summary`, `wiki::tickets::mental-model`, `wiki::budgets::summary`, `wiki::faults::mental-model` — what checks 9 to 13 report on
+
+## Decisions
+
+- **2026-12** — Checks 9 to 13 added, and the Orphans check no longer
+  counts a wiki entry no feature spec references. In a downstream
+  product under v6, the premise sat unchecked as one rule among 33, no
+  spec was retired until 41 were closed on one day, and fix commits
+  outran feature commits 116:46 without any check showing it.
 
 ## Open Questions
 
@@ -61,5 +67,5 @@ Behavior:
 ## Evidence
 
 - `.github/prompts/idd-lint.prompt.md`
-- `.github/idd/features/06-idd-lint-command.md`
-- `.github/copilot-instructions.md` §10
+- `.github/copilot-instructions.md` §§5–7, §9, §10
+- closed ticket `.github/idd/features/closed/06-idd-lint-command.md`, last commit `0e3b316`

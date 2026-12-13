@@ -1,6 +1,6 @@
 # Feature: anchor-grammar
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 ## What
 

@@ -1,6 +1,6 @@
 # Feature: red-green-tdd
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 ## What
 

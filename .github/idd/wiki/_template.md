@@ -4,7 +4,7 @@
 
 One short paragraph an LLM can read cold and orient on this concept. Stick
 to durable framing; avoid restating execution steps that already live in
-the contract or a feature spec.
+the contract.
 
 ## Mental Model
 
@@ -14,18 +14,19 @@ implemented.
 
 ## Anchors
 
-Outbound semantic anchors that ground this entry in code, features, or
-other wiki entries. Follow the anchor grammar defined in
-`copilot-instructions.md`.
+Outbound semantic anchors that ground this entry in code or in other
+wiki entries. Follow the anchor grammar defined in
+`copilot-instructions.md`. A `feature::` anchor is valid only while
+that ticket is open.
 
 - `code::<path>::<symbol-or-section>` — …
-- `feature::<feature-id>::ac-N` — …
 - `wiki::<topic>::<section>` — …
 
 ## Decisions
 
-Optional. Historical decisions tied to this concept, with rationale and
-date. Remove the section if empty.
+Optional. Decisions tied to this concept, with rationale and date. What
+a ticket decided is recorded here when it closes. Remove the section if
+empty.
 
 ## Open Questions
 
@@ -33,4 +34,5 @@ Optional. What we explicitly do not know yet. Remove the section if empty.
 
 ## Evidence
 
-Files, commits, or configs that justify claims above.
+Files, commits, or configs that justify claims above. A closed ticket
+is named here in plain text, with its last commit.

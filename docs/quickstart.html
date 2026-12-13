@@ -189,11 +189,11 @@
       <h2>Flow</h2>
       <ol class="steps">
         <li><div><strong>Install</strong><p>Bootstraps the operating contract and the IDD artifact set.</p></div></li>
-        <li><div><strong>Bootstrap</strong><p>Run <code>/idd-init</code> for a new repo, or <code>/idd-discover</code> against an existing one. Copilot seeds architecture, conventions, and the first wiki entries.</p></div></li>
-        <li><div><strong>Think in the wiki</strong><p>You and Copilot flesh out a concept, subsystem, or feature as one or more wiki entries. This is the design surface. No code yet.</p></div></li>
-        <li><div><strong>Derive feature specs</strong><p>Run <code>/idd-feature</code>. The wiki entry holds the concept; each feature spec is one bounded change to it. A wiki entry can spawn many feature specs over time — initial build, additions, refactors.</p></div></li>
-        <li><div><strong>Execute</strong><p>Copilot works through specs sequentially under Red / Green TDD, then writes back so prose follows source.</p></div></li>
-        <li><div><strong>Review</strong><p>Run <code>/idd-lint</code> on demand to sweep for drift, duplicates, orphans, and broken anchors.</p></div></li>
+        <li><div><strong>Bootstrap</strong><p>Run <code>/idd-init</code> for a new repo, or <code>/idd-discover</code> against an existing one. Copilot asks for the premise in your own words, then seeds architecture, conventions, and the first wiki entries.</p></div></li>
+        <li><div><strong>Think in the wiki</strong><p>You and Copilot flesh out a concept, subsystem, or feature as one or more wiki entries, judged against the premise. This is the design surface. No code yet.</p></div></li>
+        <li><div><strong>Build and prove</strong><p>Copilot builds the change, preferring the one that removes, and proves each outcome by its kind: a test for what code does, a kept run for a judgement, a read for prose. A ticket is optional: run <code>/idd-feature</code> to open one if your team works with tickets.</p></div></li>
+        <li><div><strong>Write back</strong><p>Copilot corrects names and anchors in the wiki to match the code, and records code that contradicts the premise as a defect rather than as the design.</p></div></li>
+        <li><div><strong>Review</strong><p>Run <code>/idd-lint</code> on demand to sweep for drift, duplicates, orphans, and broken anchors, and to report on the premise, tickets, learned rules, and budgets.</p></div></li>
       </ol>
     </section>
 
@@ -207,6 +207,7 @@
 │   ├── idd-feature.prompt.md
 │   └── idd-lint.prompt.md
 └── idd/
+    ├── premise.md
     ├── architecture.md
     ├── conventions.md
     ├── learned.md

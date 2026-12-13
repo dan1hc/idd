@@ -1,6 +1,6 @@
 # Feature: sub-agent-discovery
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 ## What
 

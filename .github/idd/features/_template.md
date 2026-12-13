@@ -1,94 +1,57 @@
 # Feature: [name]
 
-> **Status**: `draft` | `in-progress` | `partial` | `complete`
+> **Status**: `open` | `closed`
 
-This file is the primary execution and maintenance contract for the feature.
+A ticket: one bounded piece of work, agreed before it is built. Keep it
+to a screen or two. It is not maintained: if the work changes shape,
+close it and open another, or change the wiki. See
+`code::.github/copilot-instructions.md::§5`.
 
 ## What
 
-[one-sentence feature summary]
+[one or two sentences: the outcome, as the person asking would recognise it]
+
+## Concept
+
+`wiki::<topic>::<section>` — the wiki entry this work changes. If no
+entry covers it, write the entry first.
+
+## Premise
+
+[one sentence: how this holds to `premise.md`. If it would change what
+the premise says, stop: that is the user's to change.]
 
 ## Acceptance Criteria
 
-Each criterion must reference a verification command that fails before
-the change (Red) and passes after (Green). An acceptance criterion may
-only be marked `[x]` once its referenced verification passes.
+Each criterion names its kind of proof
+(`code::.github/copilot-instructions.md::§Proof`): `test` for what code
+does, `run` for behaviour that is a judgement, `read` for prose.
+Criteria are numbered in order (`ac-1` is the first). Mark `[x]` only
+once it is proven.
 
-- [ ] [criterion]
-      Verify: `[command]`
-- [ ] [criterion]
-      Verify: `[command]`
-- [ ] [criterion]
-      Verify: `[command]`
+- [ ] [outcome]
+      Proof: `test` — [the mechanism's test file, and the test's name]
+- [ ] [outcome]
+      Proof: `run` — [what is run, and where its record is kept]
 
-## TDD
+## Removes
 
-Execute each acceptance criterion as a Red → Green → Anchor loop, per
-`wiki::red-green-tdd::mental-model`:
+[what this change deletes or replaces: code, tests, prose. If nothing,
+say why.]
 
-1. Red: run the criterion's `Verify` command and confirm it fails.
-2. Green: make the minimal change and re-run `Verify` until it passes.
-3. Anchor: update the Glossary so the change is reachable from the spec.
+## Out Of Scope
 
-For docs and contract changes, `grep`/`awk`/`test` style commands are
-valid verifications under `conventions.md` ad-hoc verification policy.
+- [item]
 
-## Details
+## Depends On
 
-### Constraints
+- [another ticket or an outside dependency; delete the section if none]
 
-- [constraint]
+## Anchors
 
-### Out of Scope
-
-- [out-of-scope item]
-
----
-
-## Dependencies
-
-### Feature Dependencies
-
-- [dependency]
-
-### External Dependencies
-
-- [dependency]
-
----
-
-## Technical Considerations
-
-### Performance
-
-- [performance requirement]
-
-### Security
-
-- [security requirement]
-
-### Backward Compatibility
-
-- [compatibility requirement]
-
----
-
-## API Contract (if applicable)
-
-```text
-[contract notes]
-```
-
----
-
-## Glossary
-
-Use glossary anchors to reconnect later maintenance work to the source code that implements this feature.
-Anchor forms (see `code::.github/copilot-instructions.md::§8`):
-
-- `code::<path>::<symbol>` for source symbols and Markdown sections.
-- `feature::<feature-id>::ac-N` for cross-feature acceptance criteria.
-- `wiki::<topic>::<section>` for wiki sections.
+What this work touches, in the anchor grammar
+(`code::.github/copilot-instructions.md::§8`). Folded into the wiki
+entry when the ticket closes.
 
 | Location | Type | Description |
 |----------|------|-------------|

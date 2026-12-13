@@ -1,6 +1,6 @@
 # Feature: dependency-contracts
 
-> **Status**: `complete`
+> **Status**: `closed`
 
 This file is the primary execution and maintenance contract for
 `wiki::dependency-contracts::summary`.

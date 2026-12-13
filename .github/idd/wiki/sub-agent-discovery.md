@@ -39,11 +39,11 @@ What the main agent still owns:
 - `code::.github/prompts/idd-init.prompt.md` — greenfield procedure
 - `wiki::brownfield-discovery::summary` — discovery concept seeded by `/idd-discover`
 - `wiki::greenfield-bootstrap::summary` — bootstrap concept seeded by `/idd-init`
-- `wiki::three-layer-model::summary` — what discovery is populating
+- `wiki::three-layer-model::summary` — the layers discovery reads and writes; the premise comes from the user
 
 ## Evidence
 
 - `.github/copilot-instructions.md` §§3–4
 - `.github/prompts/idd-discover.prompt.md`
 - `.github/prompts/idd-init.prompt.md`
-- `.github/idd/features/05-sub-agent-discovery.md`
+- closed ticket `.github/idd/features/closed/05-sub-agent-discovery.md`, last commit `0e3b316`
