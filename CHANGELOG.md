@@ -1,3 +1,16 @@
+# [8.0.0](https://github.com/dan1hc/idd/compare/v7.0.0...v8.0.0) (2026-12-29)
+
+* feat!: the contract is eight rules, and the intent is what lasts ([e37dd51](https://github.com/dan1hc/idd/commit/e37dd517d59f11f17fa75573dcacaeab745146fe))
+
+### BREAKING CHANGES
+
+* architecture.md, conventions.md, learned.md, the ticket
+  template, /idd-discover and /idd-lint are no longer installed, and
+  anchors are no longer kept up. Run the installer again: it replaces the
+  contract, leaves your files alone and names the ones you can delete.
+  Files you already have under .github/idd still count, ranked with the
+  wiki. The longer contract stays at the tag v7.0.0.
+
 # [7.0.0](https://github.com/dan1hc/idd/compare/v6.0.0...v7.0.0) (2026-12-13)
 
 * feat!: a premise, kinds of proof, tickets that close, a fault workflow, and budgets ([78dce32](https://github.com/dan1hc/idd/commit/78dce32678ea884e07469e267a85e185313d13d8))
