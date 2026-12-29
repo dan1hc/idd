@@ -174,10 +174,9 @@
     <span class="label">IDD · Quick Start</span>
     <h1>Write applications, not source code.</h1>
     <p class="lede">
-      IDD is a repo-native contract for describing software in natural
-      language. You and Copilot maintain the intent; the model maintains
-      the code. It is dramatically more productive than hand-writing every
-      line, and it gets better every time the model does.
+      A model can now build most software from a conversation. What it
+      cannot do is know what you meant, or remember what you decided. IDD
+      keeps those two things in your repository, in plain Markdown.
     </p>
 
     <section>
@@ -188,31 +187,24 @@
     <section>
       <h2>Flow</h2>
       <ol class="steps">
-        <li><div><strong>Install</strong><p>Bootstraps the operating contract and the IDD artifact set.</p></div></li>
-        <li><div><strong>Bootstrap</strong><p>Run <code>/idd-init</code> for a new repo, or <code>/idd-discover</code> against an existing one. Copilot asks for the premise in your own words, then seeds architecture, conventions, and the first wiki entries.</p></div></li>
-        <li><div><strong>Think in the wiki</strong><p>You and Copilot flesh out a concept, subsystem, or feature as one or more wiki entries, judged against the premise. This is the design surface. No code yet.</p></div></li>
-        <li><div><strong>Build and prove</strong><p>Copilot builds the change, preferring the one that removes, and proves each outcome by its kind: a test for what code does, a kept run for a judgement, a read for prose. A ticket is optional: run <code>/idd-feature</code> to open one if your team works with tickets.</p></div></li>
-        <li><div><strong>Write back</strong><p>Copilot corrects names and anchors in the wiki to match the code, and records code that contradicts the premise as a defect rather than as the design.</p></div></li>
-        <li><div><strong>Review</strong><p>Run <code>/idd-lint</code> on demand to sweep for drift, duplicates, orphans, and broken anchors, and to report on the premise, tickets, learned rules, and budgets.</p></div></li>
+        <li><div><strong>Say what it is</strong><p>Run <code>/idd-init</code>. It asks for your premise, in your own words: what this is, and what must stay true. In an existing repository it also gathers the decisions already made.</p></div></li>
+        <li><div><strong>Work</strong><p>Ask for what you want. The model reads the premise and the entry it is about to change, and says so before building anything that contradicts them.</p></div></li>
+        <li><div><strong>Decide</strong><p>When you decide something, the decision, its reason and its date go into the wiki with the change.</p></div></li>
+        <li><div><strong>Correct</strong><p>The second time you raise the same kind of fault, it becomes a check that fails when that kind of fault returns.</p></div></li>
       </ol>
     </section>
 
     <section>
       <h2>Footprint</h2>
-<div class="tree"><span class="key">.github/</span>
-├── copilot-instructions.md
+<div class="tree"><span class="key">CLAUDE.md, .cursorrules</span>          the contract, between markers
+<span class="key">.github/</span>
+├── copilot-instructions.md      the same
 ├── prompts/
-│   ├── idd-discover.prompt.md
 │   ├── idd-init.prompt.md
-│   ├── idd-feature.prompt.md
-│   └── idd-lint.prompt.md
+│   └── idd-feature.prompt.md
 └── idd/
-    ├── premise.md
-    ├── architecture.md
-    ├── conventions.md
-    ├── learned.md
-    ├── wiki/
-    └── features/</div>
+    ├── premise.md               yours to write
+    └── wiki/                    one entry per concept</div>
     </section>
 
     <footer>
